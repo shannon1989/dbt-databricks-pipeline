@@ -1,0 +1,9 @@
+sources:
+  - name: jobs
+    database: raw
+    schema: jobs
+    tables:
+      - name: raw_job_postings
+        description: raw_job_postings
+      - name: raw_job_skills
+        description: raw_job_skills

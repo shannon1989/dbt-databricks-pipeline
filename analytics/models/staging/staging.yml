@@ -20,7 +20,7 @@ models:
         description: Employer name, trimmed.
       - name: job_location
         description: Posting location as scraped.
-      - name: job_via
+      - name: source_platform
         description: Source platform or intermediary service through which the job posting was found.
       - name: job_schedule_type
         description: As scraped; 12,252 nulls stay null - documented, not fixed.

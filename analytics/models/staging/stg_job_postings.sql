@@ -28,11 +28,11 @@ cleaned as (
         search_date,
         search_term,
         search_location,
-        {% for keyword in job_extensions_keywords -%} --statement: logic, loops
+        {% for keyword in job_extensions_keywords -%}
         array_contains(
             job_extensions_array,
-            '{{keyword}}') AS has_{{keyword | lower | replace(' ', '_')-}}
-        {{',' if not loop.last }} --expression: outputs a value
+            '{{keyword}}') AS has_{{slugify(keyword)-}}
+        {{',' if not loop.last }}
         {% endfor %}
     from parsed
 )

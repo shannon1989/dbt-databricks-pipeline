@@ -10,6 +10,9 @@ models:
     columns:
       - name: job_id
         description: Posting id from the scraper; the grain and the merge key.
+        data_tests:
+          - not_null
+          - unique
       - name: job_title
         description: Title as posted.
       - name: search_term

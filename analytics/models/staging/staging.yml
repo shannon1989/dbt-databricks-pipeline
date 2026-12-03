@@ -6,8 +6,14 @@ models:
     columns:
       - name: job_id
         description: The scraper's posting id. Not unique at this grain - one row per posting per scrape day.
+        data_tests:
+          - not_null
       - name: search_term
         description: The role the scraper searched for; three values by construction.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Data Engineer', 'Data Scientist', 'Data Analyst']
       - name: search_date
         description: Scrape day.
       - name: search_at
@@ -24,6 +30,12 @@ models:
         description: Source platform or intermediary service through which the job posting was found.
       - name: job_schedule_type
         description: As scraped; 12,252 nulls stay null - documented, not fixed.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Part-Time', 'Full-Time', 'Contractor', 'Internship'] # only those values are accepted, else it will fail by default
+              config:
+                severity: warn # config error type, warn/error, like DataStage stage output error type
       - name: job_work_from_home
         description: True when the posting is flagged remote.
       - name: job_posted_at

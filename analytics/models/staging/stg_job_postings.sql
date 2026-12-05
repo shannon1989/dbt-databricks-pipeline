@@ -50,4 +50,4 @@ cleaned as (
     from parsed
 )
 select *
-from cleaned;
+from cleaned

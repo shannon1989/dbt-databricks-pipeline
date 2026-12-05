@@ -3,6 +3,38 @@ models:
     description: >
       One row per posting per scrape day - a job re-scraped across days keeps
       every row. 691,950 rows after the door-drop (the scraper's own error flag).
+    # data_tests:
+    #   - elementary.volume_anomalies:
+    #       arguments:
+    #         timestamp_column: "search_at"
+    #         time_bucket:
+    #           period: day
+    #           count: 1
+    #       config:
+    #         tags: ["elementary"]
+    #         severity: warn
+    #   - elementary.freshness_anomalies:
+    #       arguments:
+    #         timestamp_column: "search_at"
+    #         time_bucket:
+    #           period: day
+    #           count: 1
+    #       config:
+    #         tags: ["elementary"]
+    #         severity: warn
+    #   - elementary.dimension_anomalies:
+    #       arguments:
+    #         timestamp_column: "search_at"
+    #         dimensions:
+    #           - search_term
+    #           - job_schedule_type
+    #           - source_platform
+    #         time_bucket:
+    #           period: day
+    #           count: 1
+    #       config:
+    #         tags: ["elementary"]
+    #         severity: warn
     columns:
       - name: job_id
         description: The scraper's posting id. Not unique at this grain - one row per posting per scrape day.
@@ -42,6 +74,16 @@ models:
         description: Raw relative posted time ('10 hours ago'), kept unparsed - search_date carries the time axis; parsing it is a supporter exercise.
       - name: job_salary
         description: Raw salary text, unparsed for now.
+      - name: salary_min
+        description: Minimum salary, parsed.
+        data_tests:
+          - non_negative
+      - name: salary_max
+        description: Maximum salary, parsed.
+        data_tests:
+          - non_negative
+      - name: salary_avg
+        description: average salary, parsed.
 
   - name: stg_job_skills
     description: >

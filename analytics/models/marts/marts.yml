@@ -7,6 +7,29 @@ models:
       meta:
         owner: luke
         tier: gold
+    # data_tests:
+    #   - elementary.volume_anomalies:
+    #       arguments:
+    #         timestamp_column: "search_date"
+    #         time_bucket:
+    #           period: day
+    #           count: 1
+    #       config:
+    #         tags: ["elementary"]
+    #         severity: warn
+    #   - elementary.dimension_anomalies:
+    #       arguments:
+    #         timestamp_column: "search_date"
+    #         dimensions:
+    #           - source_platform
+    #           - job_schedule_type
+    #           - salary_currency
+    #         time_bucket:
+    #           period: day
+    #           count: 1
+    #       config:
+    #         tags: ["elementary"]
+    #         severity: warn
     columns:
       - name: job_id
         description: Posting id from the scraper; the grain and the merge key.
@@ -21,6 +44,12 @@ models:
           under a different search carries its most recent term.
       - name: company_name
         description: Employer, trimmed upstream; natural key into dim_company.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_name
       - name: job_location
         description: Location text as posted.
       - name: source_platform
@@ -73,6 +102,14 @@ models:
     columns:
       - name: skill_id
         description: Skill key from the seed.
+        data_tests:
+          - not_null
+          - unique
+        # data_tests: # tests that every dim_skill's skill_id maps back to a valid bridge_job_skills. (452 records does not exists in bridge_job_skills)
+        #   - relationships:
+        #       arguments:
+        #         to: ref('bridge_job_skills')
+        #         field: skill_id
       - name: display_name
         description: Human-readable skill name.
       - name: category
@@ -92,7 +129,19 @@ models:
     columns:
       - name: job_id
         description: Job carrying the skill; every value exists in fct_job_postings.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_job_postings')
+                field: job_id
       - name: skill_id
         description: Skill observed on the job; every value exists in dim_skill.
+        data_tests: # tests that every bridge_job_skills's skill_id maps back to a valid dim_skill.
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_skill')
+                field: skill_id
       - name: skill_keyword
         description: Raw skill keyword, trimmed upstream.

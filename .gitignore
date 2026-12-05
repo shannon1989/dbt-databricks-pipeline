@@ -8,4 +8,8 @@ wheels/
 
 # Virtual environments
 .venv
+.venv-elementary/
 .vscode/
+
+# Elementary CLI generated files
+edr_target/

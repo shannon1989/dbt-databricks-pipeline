@@ -3,38 +3,6 @@ models:
     description: >
       One row per posting per scrape day - a job re-scraped across days keeps
       every row. 691,950 rows after the door-drop (the scraper's own error flag).
-    # data_tests:
-    #   - elementary.volume_anomalies:
-    #       arguments:
-    #         timestamp_column: "search_at"
-    #         time_bucket:
-    #           period: day
-    #           count: 1
-    #       config:
-    #         tags: ["elementary"]
-    #         severity: warn
-    #   - elementary.freshness_anomalies:
-    #       arguments:
-    #         timestamp_column: "search_at"
-    #         time_bucket:
-    #           period: day
-    #           count: 1
-    #       config:
-    #         tags: ["elementary"]
-    #         severity: warn
-    #   - elementary.dimension_anomalies:
-    #       arguments:
-    #         timestamp_column: "search_at"
-    #         dimensions:
-    #           - search_term
-    #           - job_schedule_type
-    #           - source_platform
-    #         time_bucket:
-    #           period: day
-    #           count: 1
-    #       config:
-    #         tags: ["elementary"]
-    #         severity: warn
     columns:
       - name: job_id
         description: The scraper's posting id. Not unique at this grain - one row per posting per scrape day.

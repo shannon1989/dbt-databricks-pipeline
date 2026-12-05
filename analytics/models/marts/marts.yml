@@ -7,29 +7,6 @@ models:
       meta:
         owner: luke
         tier: gold
-    # data_tests:
-    #   - elementary.volume_anomalies:
-    #       arguments:
-    #         timestamp_column: "search_date"
-    #         time_bucket:
-    #           period: day
-    #           count: 1
-    #       config:
-    #         tags: ["elementary"]
-    #         severity: warn
-    #   - elementary.dimension_anomalies:
-    #       arguments:
-    #         timestamp_column: "search_date"
-    #         dimensions:
-    #           - source_platform
-    #           - job_schedule_type
-    #           - salary_currency
-    #         time_bucket:
-    #           period: day
-    #           count: 1
-    #       config:
-    #         tags: ["elementary"]
-    #         severity: warn
     columns:
       - name: job_id
         description: Posting id from the scraper; the grain and the merge key.

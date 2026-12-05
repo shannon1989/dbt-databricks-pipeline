@@ -13,3 +13,6 @@ wheels/
 
 # Elementary CLI generated files
 edr_target/
+
+logs/
+*.log
